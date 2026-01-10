@@ -45,21 +45,54 @@
 
 /* FAB */
 .fab {
-    border-radius: 100%;
-    bottom: 25px;
-    font-size: 30px;
-    padding: 25px;
+    /* Posicionamiento */
     position: fixed;
+    bottom: 25px;
     right: 25px;
+
+    /* Dimensiones exactas para que sea un círculo */
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    /* 50% es suficiente para un círculo */
+
+    /* Centrado perfecto del icono + */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    /* Estética */
+    font-size: 24px;
+    padding: 0;
+    /* Quitamos el padding para que no deforme el círculo */
+    border: none;
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.2);
+    z-index: 999;
 }
 
 .fab-danger {
-    border-radius: 100%;
-    bottom: 25px;
-    font-size: 30px;
-    padding: 22px;
+    /* Posicionamiento */
     position: fixed;
+    bottom: 25px;
     left: 25px;
-    width: 70px;
-    height: 70px;
+
+    /* Dimensiones fijas */
+    width: 60px;
+    /* Ajustado a 60px para que coincida con el de "Nuevo" */
+    height: 60px;
+    border-radius: 50%;
+
+    /* Centrado perfecto */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    /* Estética */
+    font-size: 20px;
+    /* Un poco más pequeño para que no toque los bordes */
+    padding: 0;
+    /* IMPORTANTE: 0 padding para evitar que se vuelva óvalo */
+    border: none;
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.2);
+    z-index: 999;
 }

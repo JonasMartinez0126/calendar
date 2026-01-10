@@ -7,14 +7,15 @@ import {
   Navbar,
 } from "../";
 import { localizer, getMessagesES } from "../../helpers";
-import { useState } from "react";
-import { useUiStore, useCalendarStore } from "../../hooks";
+import { useEffect, useState } from "react";
+import { useUiStore, useCalendarStore, useAuthStore } from "../../hooks";
 
 import "react-big-calendar/lib/css/react-big-calendar.css";
 
 export const CalendarPage = () => {
+  const { user } = useAuthStore();
   const { openDateModal } = useUiStore();
-  const { events, setActiveEvent } = useCalendarStore();
+  const { events, setActiveEvent, startLoadingEvent } = useCalendarStore();
 
   const [lastView, setLastView] = useState(
     localStorage.getItem("lastView") || "week"
@@ -22,8 +23,11 @@ export const CalendarPage = () => {
 
   // eslint-disable-next-line no-unused-vars
   const eventStyleGetter = (event, start, end, isSelected) => {
+    const isMyEvent =
+      user.uid === event.user._id || user.uid === event.user.uid;
+
     const style = {
-      backgroudColor: "#347CF7",
+      backgroudColor: isMyEvent ? "#347CF7" : "#465660",
       borderRadius: "0px",
       opacity: 0.8,
       color: "white",
@@ -45,6 +49,11 @@ export const CalendarPage = () => {
     localStorage.setItem("lastView", event);
     setLastView(event);
   };
+
+  useEffect(() => {
+    startLoadingEvent();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   return (
     <>
